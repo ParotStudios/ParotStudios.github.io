@@ -3,186 +3,226 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Parot Studios</title>
+<title>Parot Studios — Minecraft server setups</title>
+<meta name="claude:search" content="Website for Parot Studios, a small team that sets up Minecraft Paper and Velocity servers. Bold condensed headlines on full-width green, black, white and teal bands, with services, a free Clean TAB product, FAQ and contact. A studio landing page.">
+<meta name="description" content="Paper and Velocity configs, TAB, LuckPerms and lobbies for Minecraft servers. Built and tested by Parot Studios.">
 <link rel="icon" href="parrot.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0a0f0d}
-a{color:#3ee08f;text-decoration:none}a:hover{color:#7cf0b6}
-h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0}
+:root{--green:#3ee08f;--teal:#2dd4bf;--black:#0a0f0d;--white:#f2f5f3;--grey:#9aa59f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--black);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.big{font-family:'Roboto Condensed',Arial,sans-serif;font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.02em;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;background:var(--black);color:var(--white);text-decoration:none;font-weight:600;font-size:17px;border-radius:4px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.light{background:var(--white);color:var(--black)}
+.btn.line{background:transparent;color:inherit;border:2px solid currentColor}
 p{margin:0}
+
+/* nav */
+nav{background:var(--green)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Roboto Condensed',sans-serif;font-weight:900;font-size:24px;text-transform:uppercase;letter-spacing:-.01em}
+.logo img{width:40px;height:40px;border-radius:8px}
+.links{display:flex;gap:28px;align-items:center;flex-wrap:wrap;font-size:16px}
+.links a{text-decoration:none}
+.links a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* hero */
+.hero{background:var(--green);padding:40px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(64px,10.5vw,168px)}
+.hero h1 u{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.06em}
+.hero h1{line-height:1}
+.hero .lead{font-size:22px;line-height:1.45;margin:32px 0 32px;max-width:520px}
+.hero .art{position:relative;display:flex;justify-content:center}
+.hero .art img{width:min(100%,440px);border-radius:24px;transform:rotate(3deg);box-shadow:16px 16px 0 var(--black)}
+.tagrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:40px}
+.tag{border:2px solid var(--black);border-radius:4px;padding:8px 14px;font-weight:600;font-size:14px}
+
+/* dark bands */
+.dark{background:var(--black);color:var(--white);padding:110px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.dark h2{font-size:clamp(56px,7.5vw,112px)}
+.accent{color:var(--green);font-weight:600;font-size:22px;margin-top:24px}
+.muted{color:#c3ccc7;font-size:18px;line-height:1.55;margin-top:16px;max-width:460px}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.svc{border:1px solid #26332d;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:12px;min-height:210px;text-decoration:none;transition:background .15s,color .15s}
+.svc:hover{background:var(--green);color:var(--black);border-color:var(--green)}
+.svc .n{font-size:13px;letter-spacing:.08em;color:var(--grey)}
+.svc:hover .n{color:var(--black)}
+.svc h3{font-family:'Roboto Condensed',sans-serif;font-weight:900;font-size:30px;text-transform:uppercase;line-height:1;margin:0}
+.svc p{font-size:15px;line-height:1.5;color:inherit;opacity:.85}
+.svc .go{margin-top:auto;font-weight:600;font-size:15px}
+
+.rule{border:0;border-top:1px solid #26332d;margin:0}
+
+/* product card */
+.card{background:var(--green);color:var(--black);border-radius:10px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.card .title{font-family:'Roboto Condensed',sans-serif;font-weight:900;font-size:54px;line-height:.95;text-transform:uppercase}
+.card .meta{font-size:15px}
+.card img{width:100%;border-radius:6px;border:2px solid var(--black)}
+.card .row{display:flex;gap:10px;flex-wrap:wrap}
+.card .soon{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;border:2px solid var(--black);border-radius:4px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:80px}
+.steps h4{font-family:'Roboto Condensed',sans-serif;font-weight:900;font-size:28px;color:var(--teal);margin:0 0 12px}
+.steps p{color:#c3ccc7;font-size:16px;line-height:1.5}
+.steps code{background:#16211c;color:var(--white);padding:2px 6px;border-radius:4px;font-size:14px}
+
+/* faq */
+.light{background:var(--white);padding:110px 0}
+.light h2{font-size:clamp(56px,7.5vw,112px)}
+.light .sub{font-size:20px;line-height:1.45;margin-top:24px;max-width:340px}
+details{border:1px solid #c9d1cc;border-radius:4px;margin-bottom:10px;background:#fff}
+details[open]{background:var(--teal);border-color:var(--teal)}
+summary{cursor:pointer;list-style:none;padding:18px 20px;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:22px;line-height:1}
+details[open] summary::after{content:'–'}
+details p{padding:0 20px 20px;font-size:16px;line-height:1.55}
+
+/* cta */
+.cta{background:var(--teal);padding:100px 0 0}
+.cta h2{font-size:clamp(64px,9vw,140px)}
+.cta .side{display:flex;flex-direction:column;gap:20px;padding-top:12px}
+.cta .side .say{font-size:24px;line-height:1.35}
+.cta .side .btn{width:100%}
+.contacts{display:flex;gap:22px;flex-wrap:wrap;font-weight:600}
+.contacts a{text-decoration:underline;text-underline-offset:4px}
+.foot{border-top:1px solid rgba(10,15,13,.25);margin-top:90px;padding:40px 0 32px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.foot .word{font-family:'Roboto Condensed',sans-serif;font-weight:900;font-size:clamp(56px,8vw,120px);line-height:.85;text-transform:uppercase;letter-spacing:-.03em}
+.foot h5{font-size:13px;font-weight:500;margin:0 0 12px;opacity:.7}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot ul a{text-decoration:none}
+.foot ul a:hover{text-decoration:underline}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 0 28px;font-size:14px;border-top:1px solid rgba(10,15,13,.25)}
+
+@media (max-width:860px){
+ .hero .wrap,.split{grid-template-columns:1fr}
+ .services{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr;gap:28px;margin-top:56px}
+ .foot{grid-template-columns:1fr 1fr}
+ .foot .word{grid-column:1/-1}
+ .links a:not(.btn){display:none}
+ .dark,.light{padding:80px 0}
+ .wrap{padding:0 20px}
+}
 </style>
-<style>html{scroll-behavior:smooth}@media(max-width:600px){h1{font-size:40px!important}}</style>
 </head>
 <body>
-<div style="background: #0a0f0d; color: #f2f5f3; font-family: Inter, sans-serif; min-height: 100vh">
 
-<header style="border-bottom: 1px solid #1c2622; position: relative">
-<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#top" style="display: flex; align-items: center; gap: 12px; color: #f2f5f3">
-<img src="parrot.png" alt="Parot Studios logo" style="width: 40px; height: 40px; border-radius: 10px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">Parot Studios</span>
-</a>
-<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
-<a href="#services" style="color: #c3ccc7">Services</a>
-<a href="#products" style="color: #c3ccc7">Products</a>
-<a href="#portfolio" style="color: #c3ccc7">Portfolio</a>
-<a href="#contact" style="color: #c3ccc7">Contact</a>
-<a href="#contact" style="background: #3ee08f; color: #06110b; font-weight: 600; padding: 12px 20px; border-radius: 10px">Request a setup</a>
+<nav>
+<div class="wrap">
+<a class="logo" href="#top"><img src="parrot.png" alt="">Parot Studios</a>
+<div class="links">
+<a href="#services">Services</a>
+<a href="#products">Products</a>
+<a href="#faq">FAQ</a>
+<a class="btn" href="#contact" style="min-height:44px;padding:0 20px;font-size:15px">Request a setup</a>
+</div>
+</div>
 </nav>
+
+<header class="hero" id="top">
+<div class="wrap">
+<div>
+<h1 class="big">Servers<br>that <u>just</u><br>work.</h1>
+<p class="lead">Minecraft server setups for Paper and Velocity. Configs, ranks and lobbies, built and tested by a small team.</p>
+<a class="btn" href="#contact">Request a setup</a>
+<div class="tagrow">
+<span class="tag">Paper 1.21.x</span>
+<span class="tag">Velocity</span>
+<span class="tag">TAB</span>
+<span class="tag">LuckPerms</span>
+</div>
+</div>
+<div class="art"><img src="parrot.png" alt="Parot Studios parrot logo"></div>
 </div>
 </header>
 
-<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 24px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #3ee08f">// Paper · Velocity · 1.21.x</span>
-<h1 style="font-size: 60px; line-height: 1.05; letter-spacing: -1px">Minecraft server setups that just work.</h1>
-<p style="font-size: 19px; line-height: 1.55; color: #b4beb9; max-width: 540px">Configs, plugins and lobbies for Paper and Velocity servers. Built and tested by a small team, explained in simple English.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
-<a href="#contact" style="background: #3ee08f; color: #06110b; font-weight: 600; padding: 15px 26px; border-radius: 12px; font-size: 16px">Request a setup</a>
-<a href="#products" style="border: 1px solid #2c3a34; color: #f2f5f3; font-weight: 600; padding: 15px 26px; border-radius: 12px; font-size: 16px">Free products</a>
+<section class="dark" id="services">
+<div class="wrap split">
+<div>
+<h2 class="big">What<br>we do.</h2>
+<p class="accent">Tested on a real server first.</p>
+<p class="muted">You tell us what your server needs. We set it up, test it, and send you clean, commented files.</p>
 </div>
-</div>
-
-<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 16px">
-<div style="background: #111916; border: 1px solid #1f2b26; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8f9a95">OUR MINECRAFT SERVER</span>
-<span style="font-size: 14px; color: #8f9a95; font-weight: 600">Coming soon</span>
-</div>
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 600">Test server in progress</div>
-<p style="font-size: 15px; color: #b4beb9; line-height: 1.5">We test every config on our own Paper server before release.</p>
-</div>
-<div style="background: #0d1411; border: 1px solid #1f2b26; border-radius: 16px; padding: 20px 22px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.7; color: #b4beb9; white-space: pre; overflow-x: auto"><span style="color: #8f9a95"># config.yml</span>
-<span style="color: #2dd4bf">header-footer</span>:
-  enabled: <span style="color: #3ee08f">true</span>
-  header: <span style="color: #f2f5f3">"Parot Studios"</span>
-<span style="color: #2dd4bf">layout</span>:
-  enabled: <span style="color: #3ee08f">true</span></div>
-</div>
-</section>
-
-<section id="services" style="background: #0d1411; border-top: 1px solid #1c2622; border-bottom: 1px solid #1c2622">
-<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 36px">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #3ee08f">01 / Services</span>
-<h2 style="font-size: 40px">What we do</h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px">
-
-<div style="background: #111916; border: 1px solid #1f2b26; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
-<div style="width: 44px; height: 44px; border-radius: 10px; background: #15261e; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #3ee08f">P</div>
-<h3 style="font-size: 21px">Paper &amp; Velocity setup</h3>
-<p style="font-size: 15px; line-height: 1.55; color: #b4beb9">A fresh server or network, set up and tested. Ready to open.</p>
-<a href="mailto:parotstudios.mc@gmail.com" style="font-weight: 600; font-size: 15px; margin-top: auto; color: #3ee08f">Request →</a>
-</div>
-
-<div style="background: #111916; border: 1px solid #1f2b26; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
-<div style="width: 44px; height: 44px; border-radius: 10px; background: #15261e; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #3ee08f">T</div>
-<h3 style="font-size: 21px">TAB &amp; LuckPerms</h3>
-<p style="font-size: 15px; line-height: 1.55; color: #b4beb9">Ranks, permissions and a clean tab list that fits your server.</p>
-<a href="mailto:parotstudios.mc@gmail.com" style="font-weight: 600; font-size: 15px; margin-top: auto; color: #3ee08f">Request →</a>
-</div>
-
-<div style="background: #111916; border: 1px solid #1f2b26; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
-<div style="width: 44px; height: 44px; border-radius: 10px; background: #15261e; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #3ee08f">L</div>
-<h3 style="font-size: 21px">Lobbies</h3>
-<p style="font-size: 15px; line-height: 1.55; color: #b4beb9">A spawn lobby with menus, server selector and simple rules.</p>
-<a href="mailto:parotstudios.mc@gmail.com" style="font-weight: 600; font-size: 15px; margin-top: auto; color: #3ee08f">Request →</a>
-</div>
-
-<div style="background: #111916; border: 1px solid #1f2b26; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
-<div style="width: 44px; height: 44px; border-radius: 10px; background: #15261e; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #3ee08f">{}</div>
-<h3 style="font-size: 21px">Custom configs</h3>
-<p style="font-size: 15px; line-height: 1.55; color: #b4beb9">Fix or build any plugin config. You get clean, commented files.</p>
-<a href="mailto:parotstudios.mc@gmail.com" style="font-weight: 600; font-size: 15px; margin-top: auto; color: #3ee08f">Request →</a>
-</div>
-
+<div class="services">
+<a class="svc" href="#contact"><h3>Paper &amp; Velocity</h3><p>A fresh server or network, set up and ready to open.</p><span class="go">Request →</span></a>
+<a class="svc" href="#contact"><h3>TAB &amp; LuckPerms</h3><p>Ranks, permissions and a clean tab list for your server.</p><span class="go">Request →</span></a>
+<a class="svc" href="#contact"><h3>Lobbies</h3><p>A spawn lobby with menus and a server selector.</p><span class="go">Request →</span></a>
+<a class="svc" href="#contact"><h3>Custom configs</h3><p>Fix or build any plugin config the way you want it.</p><span class="go">Request →</span></a>
 </div>
 </div>
 </section>
 
-<section id="products" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 36px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #3ee08f">02 / Products &amp; videos</span>
-<h2 style="font-size: 40px">Latest from us</h2>
+<hr class="rule">
+
+<section class="dark" id="products">
+<div class="wrap split">
+<div>
+<h2 class="big">Clean TAB.<br>Free.</h2>
+<p class="muted">Our first product: a ready tab list for Paper 1.21 servers, in three colors. Works with LuckPerms groups.</p>
 </div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px">
-<div style="flex: 1 1 340px; background: #111916; border: 1px solid #1f2b26; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
-<img src="tab-teal.png" alt="Clean TAB preview, teal theme" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #15261e">
-<div style="padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<span style="background: #15261e; color: #3ee08f; font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 999px">FREE</span>
-<span style="background: #13221f; color: #2dd4bf; font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 999px">Paper 1.21</span>
-</div>
-<h3 style="font-size: 22px">Clean TAB Configuration</h3>
-<p style="font-size: 15px; line-height: 1.55; color: #b4beb9">A clean tab list in green, teal or purple. Ready for LuckPerms groups.</p>
-<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px">
-<a href="https://github.com/ParotStudios" style="background: #3ee08f; color: #06110b; font-weight: 600; padding: 12px 18px; border-radius: 10px; font-size: 15px">GitHub</a>
-<span style="border: 1px solid #2c3a34; color: #8f9a95; font-weight: 600; padding: 12px 18px; border-radius: 10px; font-size: 15px">BuiltByBit: soon</span>
+<div class="card">
+<div class="title">Clean TAB</div>
+<div class="meta">Paper 1.21 · TAB plugin · green, teal, purple</div>
+<img src="tab-teal.png" alt="Clean TAB preview, teal theme">
+<div class="row">
+<a class="btn" href="https://github.com/ParotStudios">Get on GitHub</a>
+<span class="soon">BuiltByBit: soon</span>
 </div>
 </div>
 </div>
-<div style="flex: 1 1 340px; background: #111916; border: 1px solid #1f2b26; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
-<div style="width: 100%; aspect-ratio: 16 / 9; background: #15261e; display: flex; align-items: center; justify-content: center"><img src="parrot.png" alt="" style="width: 120px; height: 120px; border-radius: 24px"></div>
-<div style="padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8f9a95">YOUTUBE · @ParotStudios</span>
-<h3 style="font-size: 22px">Parot Studios on YouTube</h3>
-<p style="font-size: 15px; line-height: 1.55; color: #b4beb9">Tutorials and setups for Minecraft servers.</p>
-<a href="https://www.youtube.com/@ParotStudios" style="font-weight: 600; font-size: 15px">Open channel →</a>
+<div class="wrap steps">
+<div><h4>Download.</h4><p>Get the files from our GitHub. Pick the color you like.</p></div>
+<div><h4>Drop in.</h4><p>Put the files into your <code>plugins/TAB</code> folder.</p></div>
+<div><h4>Reload.</h4><p>Type <code>/tab reload</code> in game. Done.</p></div>
 </div>
+</section>
+
+<section class="light" id="faq">
+<div class="wrap split">
+<div>
+<h2 class="big">Good<br>questions.</h2>
+<p class="sub">A few things to know before you send a request.</p>
+</div>
+<div>
+<details open><summary>Which versions do you support?</summary><p>Paper 1.21.x for servers and Velocity for networks. Ask us if you use something else.</p></details>
+<details><summary>How much does a setup cost?</summary><p>Our products on GitHub are free. For a setup, send us what you need and we reply with a price before we start.</p></details>
+<details><summary>Do you test your configs?</summary><p>Yes. Every config runs on our own test server before you get it.</p></details>
+<details><summary>Do you use AI?</summary><p>Sometimes, as a helper. A person on our team checks and tests everything we send.</p></details>
+<details><summary>Where can I see your work?</summary><p>On our GitHub and YouTube. Screenshots of our first projects are coming soon.</p></details>
 </div>
 </div>
 </section>
 
-<section id="portfolio" style="background: #0d1411; border-top: 1px solid #1c2622; border-bottom: 1px solid #1c2622">
-<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 36px">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #3ee08f">03 / Portfolio</span>
-<h2 style="font-size: 40px">Our work</h2>
+<section class="cta" id="contact">
+<div class="wrap split">
+<h2 class="big">Need a<br>server?</h2>
+<div class="side">
+<p class="say">Tell us what you need.<br>We reply by email.</p>
+<a class="btn" href="mailto:parotstudios.mc@gmail.com">parotstudios.mc@gmail.com</a>
+<div class="contacts">
+<a href="https://www.youtube.com/@ParotStudios">YouTube</a>
+<a href="https://github.com/ParotStudios">GitHub</a>
 </div>
-<p style="font-size: 17px; color: #b4beb9; line-height: 1.55; max-width: 640px">Screenshots from our first projects will be here soon. Want to be one of them? Send us a request.</p>
 </div>
-</section>
-
-<section id="contact" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
-<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 16px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #3ee08f">04 / Contact</span>
-<h2 style="font-size: 40px">Need a server setup?</h2>
-<p style="font-size: 17px; line-height: 1.55; color: #b4beb9">Tell us what you need. We reply by email.</p>
 </div>
-<div style="flex: 1 1 420px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
-
-<a href="mailto:parotstudios.mc@gmail.com" style="background: #111916; border: 1px solid #1f2b26; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 6px; color: #f2f5f3">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8f9a95">EMAIL</span>
-<span style="font-weight: 600; font-size: 15px; overflow-wrap: anywhere">parotstudios.mc@gmail.com</span>
-</a>
-
-
-
-<a href="https://www.youtube.com/@ParotStudios" style="background: #111916; border: 1px solid #1f2b26; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 6px; color: #f2f5f3">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8f9a95">YOUTUBE</span>
-<span style="font-weight: 600; font-size: 15px; overflow-wrap: anywhere">@ParotStudios</span>
-</a>
-
-<a href="https://github.com/ParotStudios" style="background: #111916; border: 1px solid #1f2b26; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 6px; color: #f2f5f3">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8f9a95">GITHUB</span>
-<span style="font-weight: 600; font-size: 15px; overflow-wrap: anywhere">ParotStudios</span>
-</a>
-
+<div class="wrap">
+<div class="foot">
+<div class="word">Parot<br>Studios</div>
+<div><h5>Explore</h5><ul><li><a href="#services">Services</a></li><li><a href="#products">Products</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+<div><h5>Follow</h5><ul><li><a href="https://www.youtube.com/@ParotStudios">YouTube</a></li><li><a href="https://github.com/ParotStudios">GitHub</a></li><li><a href="mailto:parotstudios.mc@gmail.com">Email</a></li></ul></div>
+</div>
+<div class="legal"><span>© 2026 Parot Studios</span><span>Not affiliated with Mojang or Microsoft.</span><a href="#top">Back to top ↑</a></div>
 </div>
 </section>
 
-<footer style="border-top: 1px solid #1c2622">
-<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #8f9a95">
-<span>© 2026 Parot Studios</span>
-<span>Not affiliated with Mojang or Microsoft.</span>
-</div>
-</footer>
-
-</div>
 </body>
 </html>
