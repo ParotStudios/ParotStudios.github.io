@@ -128,24 +128,81 @@ details p{padding:0 20px 20px;font-size:16px;line-height:1.55}
 .themes button{font:600 14px Inter,sans-serif;padding:10px 16px;min-height:44px;border:2px solid var(--black);background:transparent;border-radius:4px;cursor:pointer}
 .themes button[aria-pressed=true]{background:var(--black);color:var(--white)}
 </style>
+
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* MIX: friend's pixel look on top of v3 */
+:root{--dirt:#6b4a2e;--dirt2:#5a3d25;--grass:#4caf50;--sky:#0b1215}
+.big,.svc h3,.card .title,.steps h4,.logo,.foot .word{font-family:'Silkscreen',monospace!important;font-weight:700;letter-spacing:0;text-transform:uppercase}
+.btn{border-radius:0;box-shadow:4px 4px 0 #000;border:2px solid #000;font-weight:700}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.btn.green{background:var(--green);color:#000}
+.btn.line{box-shadow:4px 4px 0 #000}
+.tag,.svc,.card,details,.themes button,.card .soon,.card #tabimg{border-radius:0!important}
+.card{box-shadow:8px 8px 0 #000;border:3px solid #000}
+/* sticky dark nav like friend's */
+nav{background:rgba(11,18,21,.94);position:sticky;top:0;z-index:50;border-bottom:3px solid #000;backdrop-filter:blur(4px)}
+nav .logo{color:var(--white);font-size:18px}
+.links a{color:#c3ccc7;font-family:'Silkscreen',monospace;font-size:14px;padding:6px 10px;border:2px solid transparent}
+.links a:hover{color:var(--white);text-decoration:none;border-color:#c3ccc7}
+.links a.on{color:var(--white);border-color:var(--white)}
+.links a.btn{color:#000;background:var(--green);font-size:14px}
+#prog{position:fixed;top:0;left:0;height:4px;width:0;background:var(--green);z-index:60}
+/* hero: night sky + stars from friend, mascot from v3 */
+.hero{background:var(--sky);color:var(--white);position:relative;overflow:hidden;padding:56px 0 110px}
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;
+background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#9ff 1px,transparent 1.5px);
+background-size:120px 90px,70px 130px;background-position:10px 20px,40px 60px;opacity:.5;animation:tw 4s steps(2) infinite}
+@keyframes tw{50%{opacity:.25}}
+.moon{position:absolute;top:40px;right:6%;width:48px;height:48px;background:#f2f0d0;box-shadow:inset -12px -8px 0 #d9d6a8,0 0 0 4px #000}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(40px,6.2vw,92px);line-height:1.05}
+.hero h1 u{text-decoration-color:var(--green)}
+.pixtag{display:inline-block;background:#ffd84a;color:#000;font:700 13px 'Silkscreen',monospace;padding:6px 10px;border:2px solid #000;box-shadow:3px 3px 0 #000;transform:rotate(-3deg);margin-bottom:22px}
+.hero .lead{color:#c3ccc7}
+.hero .tag{border-color:#3a4a44;color:#c3ccc7}
+.hero .art svg{box-shadow:12px 12px 0 #000;border-radius:0}
+.hero .btn:not(.line){background:var(--green);color:#000}
+.hero .btn.line{color:var(--white);border-color:var(--white)}
+.hint{border-radius:0;border:2px solid var(--green);font-family:'Silkscreen',monospace;font-size:13px}
+/* grass + dirt strips */
+.grass{height:40px;background:
+ linear-gradient(#5fbf3f 0 12px,transparent 12px),
+ repeating-linear-gradient(90deg,#4caf50 0 16px,#3d9a40 16px 32px) top/100% 18px no-repeat,
+ repeating-linear-gradient(90deg,var(--dirt) 0 8px,var(--dirt2) 8px 16px,#7a5636 16px 24px);
+ border-top:3px solid #000}
+.cta{background:var(--teal);padding:100px 0}
+.dirt{background:
+ repeating-linear-gradient(90deg,transparent 0 24px,rgba(0,0,0,.12) 24px 32px),
+ repeating-linear-gradient(0deg,var(--dirt) 0 16px,var(--dirt2) 16px 32px);color:#f2e6d6;padding:40px 0 28px}
+.dirt .foot{border:0;margin:0;padding:0 0 24px}
+.dirt .legal{border-top:2px solid rgba(0,0,0,.35)}
+.dirt .foot .word{font-size:clamp(36px,5vw,64px);line-height:1}
+@media (max-width:860px){.moon{display:none}}
+</style>
 </head>
 <body>
+<div id="prog"></div>
 
 <nav>
 <div class="wrap">
 <a class="logo" href="#top"><img src="parrot.png" alt="">Parot Studios</a>
 <div class="links">
+<a class="on" href="#top">Home</a>
 <a href="#services">Services</a>
 <a href="#products">Products</a>
 <a href="#faq">FAQ</a>
-<a class="btn" href="#contact" style="min-height:44px;padding:0 20px;font-size:15px">Request a setup</a>
+<a class="btn" href="#contact" style="min-height:44px;padding:0 20px;font-size:15px">Contact</a>
 </div>
 </div>
 </nav>
 
 <header class="hero" id="top">
+<div class="moon" aria-hidden="true"></div>
 <div class="wrap">
 <div>
+<span class="pixtag">Made with pixels!</span>
 <h1 class="big">Servers<br>that <u>just</u><br>work.</h1>
 <p class="lead">Minecraft server setups for Paper and Velocity. Configs, ranks and lobbies, built and tested by a small team.</p>
 <a class="btn" href="#contact">Request a setup</a>
@@ -985,6 +1042,7 @@ svg:hover .head{animation:look .9s ease-in-out infinite}
 </g></svg><div class="scene-btns"><a class="btn" href="#contact">Order a setup</a><a class="btn line" href="#products">See products</a></div></div>
 </div>
 </header>
+<div class="grass" aria-hidden="true"></div>
 
 <section class="dark" id="services">
 <div class="wrap split">
@@ -1056,6 +1114,9 @@ svg:hover .head{animation:look .9s ease-in-out infinite}
 </div>
 </div>
 </div>
+</section>
+<div class="grass" aria-hidden="true"></div>
+<footer class="dirt">
 <div class="wrap">
 <div class="foot">
 <div class="word">Parot<br>Studios</div>
@@ -1064,13 +1125,17 @@ svg:hover .head{animation:look .9s ease-in-out infinite}
 </div>
 <div class="legal"><span>© 2026 Parot Studios</span><span>Not affiliated with Mojang or Microsoft.</span><a href="#top">Back to top ↑</a></div>
 </div>
-</section>
+</footer>
 
 <script>{
 const img=document.getElementById('tabimg');
 document.querySelectorAll('.themes button').forEach(b=>b.addEventListener('click',()=>{
 img.src=b.dataset.t+'-tab.png';img.alt='Clean TAB in game, '+b.textContent+' theme';
 document.querySelectorAll('.themes button').forEach(x=>x.setAttribute('aria-pressed',x===b));}));
+}</script>
+<script>{
+const p=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;p.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 }</script>
 </body>
 </html>
