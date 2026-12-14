@@ -180,6 +180,35 @@ background-size:120px 90px,70px 130px;background-position:10px 20px,40px 60px;op
 .dirt .legal{border-top:2px solid rgba(0,0,0,.35)}
 .dirt .foot .word{font-size:clamp(36px,5vw,64px);line-height:1}
 @media (max-width:860px){.moon{display:none}}
+
+/* MOBILE fixes */
+@media (max-width:860px){
+ .split,.hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .services{grid-template-columns:minmax(0,1fr)}
+ nav .wrap{flex-wrap:nowrap;padding:12px 16px}
+ nav .logo{font-size:14px;gap:8px} .logo img{width:30px;height:30px}
+ .links a.btn{min-height:38px;padding:0 12px;font-size:12px;box-shadow:3px 3px 0 #000}
+ .hero{padding:28px 0 64px}
+ .hero h1{font-size:clamp(30px,9.6vw,56px)}
+ .hero .lead{font-size:18px;margin:20px 0 24px}
+ .hero .btn{width:100%}
+ .scene-btns{width:100%;flex-direction:column}
+ .hero .art svg{box-shadow:8px 8px 0 #000;transform:none}
+ .hint{display:none}
+ .dark h2,.light h2,.cta h2{font-size:clamp(30px,9.5vw,56px)}
+ .dark,.light,.cta{padding:64px 0}
+ .svc{min-height:0;padding:20px}
+ .svc h3{font-size:20px}
+ .card{padding:18px;box-shadow:6px 6px 0 #000}
+ .card .title{font-size:32px}
+ .card .row .btn,.card .soon{width:100%;justify-content:center}
+ .steps h4{font-size:20px}
+ .cta .side .say{font-size:20px}
+ .cta .side .btn{font-size:14px;padding:0 12px}
+ .dirt .foot{grid-template-columns:1fr 1fr}
+ .legal{flex-direction:column}
+}
+body{overflow-x:hidden}
 </style>
 </head>
 <body>
